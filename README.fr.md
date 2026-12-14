@@ -44,7 +44,9 @@ habituelle.
 ## Commencer avec votre application
 
 Choisissez où vous souhaitez utiliser OpenSocrates.
-[Télécharger v1.5.3](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.3).
+[Télécharger v1.5.4](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.4).
+
+Si la version indiquée ci-dessous n’est pas encore disponible, utilisez celle affichée sur [npm](https://www.npmjs.com/package/opensocrates) et dans les [versions GitHub](https://github.com/ParkerHwang/OpenSocrates/releases).
 
 <details>
 <summary><strong>Claude Chat et Cowork</strong> — téléverser une compétence et commencer une conversation</summary>
@@ -52,7 +54,7 @@ Choisissez où vous souhaitez utiliser OpenSocrates.
 Pour Claude web, Desktop Chat et Cowork :
 
 1. Dans **Settings → Capabilities**, activez **Code execution and file creation**. Pour un compte géré par une organisation, vérifiez que sa politique autorise les Skills et l’exécution de code.
-2. Téléchargez le [ZIP de la compétence de compte](https://github.com/ParkerHwang/OpenSocrates/releases/download/v1.5.3/opensocrates-1.5.3-claude-chat-skills.zip) et son [fichier SHA-256](https://github.com/ParkerHwang/OpenSocrates/releases/download/v1.5.3/opensocrates-1.5.3-claude-chat-skills.zip.sha256).
+2. Téléchargez le [ZIP de la compétence de compte](https://github.com/ParkerHwang/OpenSocrates/releases/download/v1.5.4/opensocrates-1.5.4-claude-chat-skills.zip) et son [fichier SHA-256](https://github.com/ParkerHwang/OpenSocrates/releases/download/v1.5.4/opensocrates-1.5.4-claude-chat-skills.zip.sha256).
 3. Ouvrez **Customize → Skills → + → Create skill → Upload a skill**, téléversez le ZIP et activez la compétence. Sauvegardez toute compétence OpenSocrates existante avant de la remplacer.
 4. Ajoutez la [consigne de compte à configurer une seule fois](docs/setup-guide.md#claude-standing-instructions) à chaque compte Claude utilisé, sans effacer vos consignes existantes. Commencez une nouvelle conversation et décrivez votre tâche.
 
@@ -70,8 +72,8 @@ dans le terminal et le mode Code local de Claude Desktop. Exécutez dans le
 **Terminal** :
 
 ```sh
-npx --yes opensocrates@1.5.3 install --host claude
-npx --yes opensocrates@1.5.3 diagnose --host claude
+npx --yes opensocrates@1.5.4 install --host claude
+npx --yes opensocrates@1.5.4 diagnose --host claude
 ```
 
 Vérifiez `enabled: true`, `integrity: verified` et `registration: confirmed`.
@@ -94,8 +96,8 @@ codex login status
 Vérifiez d'abord que Codex est connecté ; sinon, l'installation s'arrête. Si `codex login status` indique que vous n'êtes pas connecté, lancez `codex login` et terminez la connexion.
 
 ```sh
-npx --yes opensocrates@1.5.3 install --host codex
-npx --yes opensocrates@1.5.3 status --host codex
+npx --yes opensocrates@1.5.4 install --host codex
+npx --yes opensocrates@1.5.4 status --host codex
 ```
 
 Ouvrez Codex en mode interactif et saisissez `/hooks` dans le champ de saisie.
@@ -106,7 +108,7 @@ vous faites confiance, puis commencez une nouvelle conversation.
 Pour mettre à jour une installation Codex existante :
 
 ```sh
-npx --yes opensocrates@1.5.3 update --host codex
+npx --yes opensocrates@1.5.4 update --host codex
 ```
 
 </details>
@@ -120,7 +122,7 @@ dossier existant. Exécutez dans le **Terminal sur Mac** ou dans **PowerShell so
 Windows** :
 
 ```sh
-npx --yes opensocrates@1.5.3 install --host antigravity --workspace "/absolute/path/to/workspace"
+npx --yes opensocrates@1.5.4 install --host antigravity --workspace "/absolute/path/to/workspace"
 ```
 
 Sous Windows, utilisez un chemin de lecteur local entre guillemets, comme

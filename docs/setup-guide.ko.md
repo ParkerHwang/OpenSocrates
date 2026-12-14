@@ -1,6 +1,6 @@
 # OpenSocrates 1.5 설치 후 설정 가이드
 
-[English](setup-guide.md) · [설치 명령과 지원 환경](../README.ko.md) · [v1.5.3 다운로드](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.3)
+[English](setup-guide.md) · [설치 명령과 지원 환경](../README.ko.md) · [v1.5.4 다운로드](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.4)
 
 설치가 끝났다면 **사용하는 앱의 항목만** 확인하세요. Codex는 훅 신뢰 승인이
 필요합니다. Claude 계정 스킬은 기능과 스킬을 켜고 이름을 언급하지 않고 쓸
@@ -12,8 +12,8 @@ Claude Desktop 2.31226.1과 Antigravity 2.22.0에서 가져왔습니다. Codex C
 공식 훅 안내를 확인했습니다. Windows 화면 캡처는 포함하지 않았으며, 메뉴 이름은
 앱 버전·언어·계정 정책에 따라 달라질 수 있습니다.
 
-현재 설치 명령은 v1.5.3용입니다. 아래 화면은 v1.5.0 당시 캡처를 유지하므로
-화면의 제품 번호는 1.5.0으로 보입니다. 실제 설치 버전은 1.5.3을 확인하세요.
+현재 설치 명령은 v1.5.4용입니다. 아래 화면은 v1.5.0 당시 캡처를 유지하므로
+화면의 제품 번호는 1.5.0으로 보입니다. 실제 설치 버전은 1.5.4를 확인하세요.
 열 언어의 지시문 선택은 [v1.5.2 안내](v1.5.2.ko.md)와
 [언어 선호 설정](settings.ko.md)을 참고하세요. 프랑스어·독일어·이탈리아어·
 스페인어·포르투갈어는 라틴 문자를 공유하므로 명시적 또는 저장된 선택이
@@ -29,23 +29,23 @@ Claude Desktop 2.31226.1과 Antigravity 2.22.0에서 가져왔습니다. Codex C
 | Antigravity | 선택한 전역 또는 작업 공간에 규칙·스킬 배치 | 해당 범위의 규칙·스킬이 앱에 보이는지 확인, 새 대화 |
 
 **`--host all`은 Codex만 뜻합니다.** 다른 앱은 각각 지정해야 합니다.
-Windows의 Claude는 계정 스킬을 사용합니다. v1.5.3에는 Windows 네이티브
+Windows의 Claude는 계정 스킬을 사용합니다. v1.5.4에는 Windows 네이티브
 Claude Code 패키지가 없습니다.
 
 ## 에이전트에게 맡기기
 
 컴퓨터와 파일에 접근할 수 있는 에이전트에 아래 요청을 붙여 넣으세요. 대상 앱은
-필요에 맞게 바꾸면 됩니다. 이 요청문은 v1.5.3 설치 명령과 호스트 화면을
+필요에 맞게 바꾸면 됩니다. 이 요청문은 v1.5.4 설치 명령과 호스트 화면을
 사용하며, 별도의 `setup` 명령을 설치하는 기능은 아닙니다.
 
 ```text
-이 컴퓨터에서 OpenSocrates 1.5.3 설치와 설치 후 설정을 마무리해줘.
+이 컴퓨터에서 OpenSocrates 1.5.4 설치와 설치 후 설정을 마무리해줘.
 대상은 현재 설치되어 있는 Codex, Claude, Antigravity야.
 공식 설치 안내:
 https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/setup-guide.ko.md
 
 운영체제, 필요한 실행 환경, 현재 버전과 활성 상태를 먼저 확인하고,
-없는 설치는 설치하고 기존 설치는 공식 1.5.3 패키지로 업데이트해줘.
+없는 설치는 설치하고 기존 설치는 공식 1.5.4 패키지로 업데이트해줘.
 이미 올바르게 설정된 항목은 다시 바꾸지 마.
 
 Codex, Claude 계정 스킬, Mac 로컬 Claude Code, Antigravity를 구분해줘.
@@ -79,7 +79,7 @@ Claude(이전 Cowork: Global instructions)에 추가해줘. 기존 지침을 보
 
 ## Codex 처음 사용하기: 로그인부터 제거까지
 
-이 순서는 배포된 **1.5.3** 릴리스를 사용합니다. Codex 플러그인 1개와 훅 7개를
+이 순서는 배포된 **1.5.4** 릴리스를 사용합니다. Codex 플러그인 1개와 훅 7개를
 설치합니다. 실험 중인 [essential-core 스킬](experiments/v2-essential-core/README.ko.md)은
 설치하지 않습니다. 그 스킬은 직접 프로젝트에 복사해 쓰는 별도의 텍스트 파일입니다.
 
@@ -96,11 +96,11 @@ Claude(이전 Cowork: Global instructions)에 추가해줘. 기존 지침을 보
 2. **설치하고 상태를 확인하세요.**
 
    ```sh
-   npx --yes opensocrates@1.5.3 install --host codex
-   npx --yes opensocrates@1.5.3 status --host codex
+   npx --yes opensocrates@1.5.4 install --host codex
+   npx --yes opensocrates@1.5.4 status --host codex
    ```
 
-   `OpenSocrates 1.5.3 is installed.`가 보이는지 확인하세요. 이 줄만으로는
+   `OpenSocrates 1.5.4 is installed.`가 보이는지 확인하세요. 이 줄만으로는
    훅이 승인되었다는 뜻이 아닙니다.
 
 3. **훅을 승인하세요.** 대화형 Codex에서
@@ -121,7 +121,7 @@ Claude(이전 Cowork: Global instructions)에 추가해줘. 기존 지침을 보
 5. **사용을 멈추려면** 설치한 것과 같은 버전으로 실행하세요.
 
    ```sh
-   npx --yes opensocrates@1.5.3 remove --host codex
+   npx --yes opensocrates@1.5.4 remove --host codex
    ```
 
    Codex 등록과 설치 프로그램이 관리하는 폴더를 지웁니다. 완전한 제거가
@@ -130,7 +130,7 @@ Claude(이전 Cowork: Global instructions)에 추가해줘. 기존 지침을 보
    지우려면 Codex를 닫고 실행하세요.
 
    ```sh
-   npx --yes opensocrates@1.5.3 remove --host codex --purge
+   npx --yes opensocrates@1.5.4 remove --host codex --purge
    ```
 
    알 수 없거나, 바뀌었거나, 링크되었거나, 사용 중인 파일은 지우지 않고 남은
@@ -149,7 +149,7 @@ Claude(이전 Cowork: Global instructions)에 추가해줘. 기존 지침을 보
 1. 먼저 설치 상태를 확인합니다.
 
    ```sh
-   npx --yes opensocrates@1.5.3 status --host codex
+   npx --yes opensocrates@1.5.4 status --host codex
    ```
 
 2. 평소 작업할 폴더의 터미널에서 **대화형 Codex**를 실행합니다.
@@ -202,14 +202,14 @@ Team·Enterprise에서 설정이 잠겨 있으면 조직 관리자에게 Skills�
 
 처음 설치한다면 `Customize → Skills → + → Create skill → Upload a skill`로
 이동합니다. 메뉴 이름이 바뀐 버전에서는 Skills의 만들기 메뉴에서 업로드를
-찾으세요. `opensocrates-1.5.3-claude-chat-skills.zip` 파일을 사용합니다.
+찾으세요. `opensocrates-1.5.4-claude-chat-skills.zip` 파일을 사용합니다.
 네이티브 Code용 `claude-plugin.zip`과 구분하세요.
 
-계정용 파일은 [릴리스 페이지](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.3)에서
+계정용 파일은 [릴리스 페이지](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.4)에서
 받거나, 기존 폴더 안의 새 절대 경로로 내보낼 수 있습니다.
 
 ```sh
-npx --yes opensocrates@1.5.3 export --host claude-chat --output /absolute/path/opensocrates-1.5.3-account.zip
+npx --yes opensocrates@1.5.4 export --host claude-chat --output /absolute/path/opensocrates-1.5.4-account.zip
 ```
 
 이미 OpenSocrates가 있다면 해당 스킬의 `… → Download`로 먼저 백업하고
@@ -233,7 +233,7 @@ npx --yes opensocrates@1.5.3 export --host claude-chat --output /absolute/path/o
 
 그림 4. 오른쪽 스위치가 켜져 있습니다. 이름 아래의 `v4`는 Claude 계정에서 이
 스킬을 수정한 회차입니다. **OpenSocrates 제품 버전 1.5.0과 다른 번호**입니다.
-현재 제품 버전은 `Contents → SKILL.md`의 `OpenSocrates 1.5.3` 표기를 확인하세요.
+현재 제품 버전은 `Contents → SKILL.md`의 `OpenSocrates 1.5.4` 표기를 확인하세요.
 
 <a id="claude-standing-instructions"></a>
 
@@ -278,12 +278,12 @@ npx --yes opensocrates@1.5.3 export --host claude-chat --output /absolute/path/o
 Cloud·SSH·WSL이나 Windows 네이티브 Code 설치 완료를 뜻하지 않습니다.
 
 ```sh
-npx --yes opensocrates@1.5.3 diagnose --host claude
+npx --yes opensocrates@1.5.4 diagnose --host claude
 ```
 
-`version: 1.5.3`, `enabled: true`, `integrity: verified`, `registration: confirmed`를
+`version: 1.5.4`, `enabled: true`, `integrity: verified`, `registration: confirmed`를
 확인합니다. 설치된 항목이 의도와 다르게 꺼져 있다면
-`npx --yes opensocrates@1.5.3 enable --host claude`로 켤 수 있습니다.
+`npx --yes opensocrates@1.5.4 enable --host claude`로 켤 수 있습니다.
 
 Desktop에서는 **Code → Local → 입력칸의 + → Plugins → Manage plugins**로
 이동해 OpenSocrates를 엽니다. 표시가 바뀐 앱에서는 Settings의 Plugins에서도
@@ -314,10 +314,10 @@ Desktop에서는 **Code → Local → 입력칸의 + → Plugins → Manage plug
 절대 경로의 `--workspace`를 확인 명령에도 붙입니다.
 
 ```sh
-npx --yes opensocrates@1.5.3 diagnose --host antigravity
+npx --yes opensocrates@1.5.4 diagnose --host antigravity
 ```
 
-`version: 1.5.3`, `enabled: true`, `integrity: verified`와 원하는 `scope`를
+`version: 1.5.4`, `enabled: true`, `integrity: verified`와 원하는 `scope`를
 확인합니다. **같은 작업에 전역·작업 공간 설치를 중복 적용하지 마세요.**
 
 Antigravity 2.22.0에서는 **Customizations → Installed**를 열고
