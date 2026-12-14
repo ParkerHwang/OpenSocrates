@@ -39,7 +39,7 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
 
-export const PRODUCT_VERSION = "1.5.3";
+export const PRODUCT_VERSION = "1.5.4";
 export const REPOSITORY = "ParkerHwang/OpenSocrates";
 export const MARKETPLACE_NAME = "opensocrates";
 export const PLUGIN_NAME = "opensocrates";
@@ -2062,7 +2062,16 @@ function runCodexJson(args) {
 function requireHostCli(host, { authenticated = false } = {}) {
   run(codexBinary(), ["--version"]);
   if (authenticated) {
-    run(codexBinary(), ["login", "status"]);
+    try {
+      run(codexBinary(), ["login", "status"]);
+    } catch (error) {
+      if (!(error instanceof InstallerError)) throw error;
+      fail(
+        "Codex sign-in check failed. Run `codex login status` in this profile. " +
+          "If signed out, run `codex login` before trying again. " +
+          error.message,
+      );
+    }
   }
 }
 

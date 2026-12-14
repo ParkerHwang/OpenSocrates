@@ -43,7 +43,9 @@ OpenSocrates は、**Claude、Codex、Antigravity** で繰り返し使える思�
 ## 使うアプリから始める
 
 OpenSocrates を使いたいアプリを選んでください。
-[v1.5.3 を入手する](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.3)
+[v1.5.4 を入手する](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.4)
+
+以下のバージョンがまだ公開されていない場合は、[npm](https://www.npmjs.com/package/opensocrates) と [GitHub リリース](https://github.com/ParkerHwang/OpenSocrates/releases) に掲載されているバージョンを使用してください。
 
 <details>
 <summary><strong>Claude Chat・Cowork</strong> — スキルをアップロードして会話を始める</summary>
@@ -51,7 +53,7 @@ OpenSocrates を使いたいアプリを選んでください。
 Claude Web、Desktop Chat、Cowork での設定：
 
 1. **Settings → Capabilities** で **Code execution and file creation** を有効にします。組織で管理されているアカウントの場合は、組織のポリシーで Skills とコード実行が許可されていることを確認してください。
-2. [アカウント用スキル ZIP](https://github.com/ParkerHwang/OpenSocrates/releases/download/v1.5.3/opensocrates-1.5.3-claude-chat-skills.zip) と [SHA-256 ファイル](https://github.com/ParkerHwang/OpenSocrates/releases/download/v1.5.3/opensocrates-1.5.3-claude-chat-skills.zip.sha256) をダウンロードします。
+2. [アカウント用スキル ZIP](https://github.com/ParkerHwang/OpenSocrates/releases/download/v1.5.4/opensocrates-1.5.4-claude-chat-skills.zip) と [SHA-256 ファイル](https://github.com/ParkerHwang/OpenSocrates/releases/download/v1.5.4/opensocrates-1.5.4-claude-chat-skills.zip.sha256) をダウンロードします。
 3. **Customize → Skills → + → Create skill → Upload a skill** を開き、ZIP をアップロードして有効にします。既存の OpenSocrates スキルを置き換える場合は、先にバックアップしてください。
 4. 使う Claude アカウントごとに、既存の指示を維持しながら[アカウント用の指示を一度追加](docs/setup-guide.md#claude-standing-instructions)します。新しい会話を開き、課題を説明してください。
 
@@ -68,8 +70,8 @@ Claude アカウントが必要です。ターミナルの Claude Code と Claud
 ローカル Code で使えます。**ターミナル**で実行してください。
 
 ```sh
-npx --yes opensocrates@1.5.3 install --host claude
-npx --yes opensocrates@1.5.3 diagnose --host claude
+npx --yes opensocrates@1.5.4 install --host claude
+npx --yes opensocrates@1.5.4 diagnose --host claude
 ```
 
 `enabled: true`、`integrity: verified`、`registration: confirmed` を確認してください。
@@ -92,8 +94,8 @@ codex login status
 最初に Codex にログインしているか確認してください。ログインしていないとインストールは途中で止まります。`codex login status` でログインしていないと表示されたら、`codex login` を実行してログインを完了してください。
 
 ```sh
-npx --yes opensocrates@1.5.3 install --host codex
-npx --yes opensocrates@1.5.3 status --host codex
+npx --yes opensocrates@1.5.4 install --host codex
+npx --yes opensocrates@1.5.4 status --host codex
 ```
 
 対話型 Codex の入力欄に `/hooks` を入力します。OpenSocrates の 7 個のフック定義を
@@ -103,7 +105,7 @@ npx --yes opensocrates@1.5.3 status --host codex
 既存の Codex インストールを更新する場合：
 
 ```sh
-npx --yes opensocrates@1.5.3 update --host codex
+npx --yes opensocrates@1.5.4 update --host codex
 ```
 
 </details>
@@ -116,7 +118,7 @@ npx --yes opensocrates@1.5.3 update --host codex
 **Mac のターミナル**または **Windows の PowerShell** で実行します。
 
 ```sh
-npx --yes opensocrates@1.5.3 install --host antigravity --workspace "/absolute/path/to/workspace"
+npx --yes opensocrates@1.5.4 install --host antigravity --workspace "/absolute/path/to/workspace"
 ```
 
 Windows では `"C:\Work\Reading Workshop"` のように引用符で囲んだローカルドライブの

@@ -2191,6 +2191,22 @@ test("status all reports a desired host that is no longer active as drift", asyn
   }
 });
 
+test("all hosts: signed-out Codex install reports sign-in without registering a plugin", async () => {
+  const box = makeAllSandbox();
+  try {
+    const packages = { codex: buildPackage(box.root, "codex") };
+    replaceAllHostBinary(box, "codex", "codex-no-auth", { failAuth: true });
+    const result = await withDarwinArm64(() =>
+      quiet(() => main(["install", ...allAssetArgs(packages)])),
+    );
+    assert.match(result.error?.message ?? "", /If signed out, run `codex login` before trying again/);
+    assert.equal(box.state("codex").plugins.length, 0);
+    assert.equal(existsSync(box.managedRoots.codex), false);
+  } finally {
+    box.cleanup();
+  }
+});
+
 test("all hosts: Codex preflight failure preserves the installation", async () => {
   const box = makeAllSandbox();
   try {
@@ -2212,6 +2228,7 @@ test("all hosts: Codex preflight failure preserves the installation", async () =
     );
     assert.notEqual(result.error, undefined, "update ignored a required host preflight failure");
     assert.match(result.error.message, /preflight failed for codex/);
+    assert.match(result.error.message, /If signed out, run `codex login` before trying again/);
     for (const host of ["codex"]) {
       assert.ok(existsSync(sentinels[host]), `${host} changed before all preflights passed`);
       assert.equal(box.state(host).plugins.length, 1, `${host} registration changed`);

@@ -16,6 +16,11 @@
   아직 없습니다. 2.0 핵심 범위 문서(`docs/v2.0/CORE.md`, `CORE.ko.md`)를 추가하고,
   첫 호스트 증명은 로컬 Codex CLI로, Cursor는 이후의 필수 호스트로 둡니다.
 
+## [1.5.4] - 2026-12-14
+
+- When the Codex sign-in check stops installation or an update, show how to check and sign in to that profile. Keep the original diagnostic and leave existing installations untouched.
+- Codex 로그인 확인에 실패해 설치·업데이트가 중단되면, 해당 프로필의 로그인 상태를 확인하고 로그인하는 방법을 안내합니다. 원래 오류 메시지와 기존 설치 상태는 그대로 유지합니다.
+
 ## [1.5.3] - 2026-10-15
 
 - Keep deeply nested malformed JSON fail-open: decoder recursion failures return the same closed repair metadata and do not terminate a decision stream.

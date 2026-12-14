@@ -1,6 +1,6 @@
 # OpenSocrates 1.5 post-installation setup guide
 
-[한국어](setup-guide.ko.md) · [Install commands and supported platforms](../README.md) · [v1.5.3 downloads](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.3)
+[한국어](setup-guide.ko.md) · [Install commands and supported platforms](../README.md) · [v1.5.4 downloads](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.4)
 
 After installation, check **only the apps you use**. Codex requires hook trust
 approval. Claude account skills need the required capability and the skill to
@@ -13,9 +13,9 @@ come from Claude Desktop 2.31226.1 and Antigravity 2.22.0 on macOS. Codex CLI 0.
 the official hook guide were inspected. No Windows screenshots are included.
 Menu names may vary by app version, language and account policy.
 
-Current installation commands target v1.5.3. The screenshots retain the dated
+Current installation commands target v1.5.4. The screenshots retain the dated
 v1.5.0 interface and product labels; check that your actual installed version is
-1.5.3. See the [v1.5.2 language guide](v1.5.2.md) and
+1.5.4. See the [v1.5.2 language guide](v1.5.2.md) and
 [locale settings](settings.md) for ten-language instruction selection. French,
 German, Italian, Spanish and Portuguese share Latin script and need an explicit
 or saved choice. The npm installer has no `--locale` option.
@@ -30,24 +30,24 @@ or saved choice. The npm installer has no `--locale` option.
 | Antigravity | Rule and skill files in the selected global or workspace scope | Rule and skill visible in that scope in the app, then a fresh conversation |
 
 **`--host all` means Codex only.** Specify each other app separately. Claude on
-Windows uses the account skill. v1.5.3 has no native Windows Claude Code package.
+Windows uses the account skill. v1.5.4 has no native Windows Claude Code package.
 
 ## Ask an agent to finish setup
 
 Paste the following request into an agent that can access your computer and
-files. Adjust the target apps as needed. This request uses the v1.5.3
+files. Adjust the target apps as needed. This request uses the v1.5.4
 installer commands and host interfaces; it does not add a separate `setup`
 command.
 
 ```text
-Finish installing and setting up OpenSocrates 1.5.3 on this computer.
+Finish installing and setting up OpenSocrates 1.5.4 on this computer.
 The targets are Codex, Claude and Antigravity that are currently installed here.
 Official setup guide:
 https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/setup-guide.md
 
 First check the operating system, required runtimes, current versions and
 enabled states. Install any missing integration and update existing ones
-with the official 1.5.3 package. Leave correctly configured items alone.
+with the official 1.5.4 package. Leave correctly configured items alone.
 
 Distinguish Codex, the Claude account skill, local Mac Claude Code and Antigravity.
 Respect that --host all handles Codex only.
@@ -83,7 +83,7 @@ organization policies cannot be resolved by the installer.
 
 ## Codex first use, from sign-in to removal
 
-This path uses the published **1.5.3** release. It installs a Codex plugin and
+This path uses the published **1.5.4** release. It installs a Codex plugin and
 seven hooks. It does not install the experimental
 [essential-core skill](experiments/v2-essential-core/README.md), which is a
 separate plain-text file that you copy into a project yourself.
@@ -101,11 +101,11 @@ separate plain-text file that you copy into a project yourself.
 2. **Install and check the state.**
 
    ```sh
-   npx --yes opensocrates@1.5.3 install --host codex
-   npx --yes opensocrates@1.5.3 status --host codex
+   npx --yes opensocrates@1.5.4 install --host codex
+   npx --yes opensocrates@1.5.4 status --host codex
    ```
 
-   Look for `OpenSocrates 1.5.3 is installed.` That line alone does not mean the
+   Look for `OpenSocrates 1.5.4 is installed.` That line alone does not mean the
    hooks are approved.
 
 3. **Approve the hooks** in interactive Codex, as described in
@@ -127,7 +127,7 @@ separate plain-text file that you copy into a project yourself.
 5. **Stop using it.** Use the same version you installed.
 
    ```sh
-   npx --yes opensocrates@1.5.3 remove --host codex
+   npx --yes opensocrates@1.5.4 remove --host codex
    ```
 
    This removes the Codex registration and installer-managed folders. It says
@@ -136,7 +136,7 @@ separate plain-text file that you copy into a project yourself.
    that the installer can prove it owns, close Codex and run:
 
    ```sh
-   npx --yes opensocrates@1.5.3 remove --host codex --purge
+   npx --yes opensocrates@1.5.4 remove --host codex --purge
    ```
 
    Purge refuses files that are unknown, changed, linked or in use, and tells
@@ -153,7 +153,7 @@ until reviewed and approved. [Official OpenAI hook guide](https://learn.chatgpt.
 1. Check the installation state first.
 
    ```sh
-   npx --yes opensocrates@1.5.3 status --host codex
+   npx --yes opensocrates@1.5.4 status --host codex
    ```
 
 2. Start **interactive Codex** in a terminal in your usual project folder.
@@ -211,15 +211,15 @@ the screenshot.
 For a first installation, go to
 `Customize → Skills → + → Create skill → Upload a skill`. If the menu names
 have changed, find upload in the Skills creation menu. Use
-**`opensocrates-1.5.3-claude-chat-skills.zip`**, not the native Code
+**`opensocrates-1.5.4-claude-chat-skills.zip`**, not the native Code
 `claude-plugin.zip`.
 
 Download the account file from the
-[release page](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.3),
+[release page](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.4),
 or export it to a new absolute filename in an existing directory:
 
 ```sh
-npx --yes opensocrates@1.5.3 export --host claude-chat --output /absolute/path/opensocrates-1.5.3-account.zip
+npx --yes opensocrates@1.5.4 export --host claude-chat --output /absolute/path/opensocrates-1.5.4-account.zip
 ```
 
 If OpenSocrates is already present, use that skill's `… → Download` to back it
@@ -246,7 +246,7 @@ start a fresh conversation.
 Figure 4. The toggle on the right is enabled. The `v4` beneath the name is the
 revision number for this skill in the Claude account. **It is separate from the
 OpenSocrates product version, 1.5.0 in this historical screenshot.** To check
-the current product version, look for `OpenSocrates 1.5.3` in `Contents → SKILL.md`.
+the current product version, look for `OpenSocrates 1.5.4` in `Contents → SKILL.md`.
 
 <a id="claude-standing-instructions"></a>
 
@@ -293,12 +293,12 @@ Apple-silicon Mac. It does not verify Cloud, SSH, WSL or native Windows Code
 installation.
 
 ```sh
-npx --yes opensocrates@1.5.3 diagnose --host claude
+npx --yes opensocrates@1.5.4 diagnose --host claude
 ```
 
-Check `version: 1.5.3`, `enabled: true`, `integrity: verified` and
+Check `version: 1.5.4`, `enabled: true`, `integrity: verified` and
 `registration: confirmed`. If the installed plugin is unintentionally disabled,
-you can enable it with `npx --yes opensocrates@1.5.3 enable --host claude`.
+you can enable it with `npx --yes opensocrates@1.5.4 enable --host claude`.
 
 In Desktop, go to **Code → Local → + in the input field → Plugins → Manage
 plugins**, then open OpenSocrates. If the interface has changed, you can also
@@ -331,10 +331,10 @@ For a global installation, use the command below. For a workspace installation,
 add `--workspace` with the same absolute directory used during installation.
 
 ```sh
-npx --yes opensocrates@1.5.3 diagnose --host antigravity
+npx --yes opensocrates@1.5.4 diagnose --host antigravity
 ```
 
-Check `version: 1.5.3`, `enabled: true`, `integrity: verified` and the intended
+Check `version: 1.5.4`, `enabled: true`, `integrity: verified` and the intended
 `scope`. **Avoid applying both global and workspace installations to the same
 work.**
 
