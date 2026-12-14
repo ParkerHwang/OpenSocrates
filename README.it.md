@@ -85,6 +85,12 @@ Servono [Node.js 20 o successivo](https://nodejs.org/en/download) e Codex. Il ru
 nativo è incluso nel pacchetto. Esegui nel **Terminale su Mac** o in **PowerShell su Windows**:
 
 ```sh
+codex login status
+```
+
+Verificate prima che Codex abbia effettuato l'accesso; altrimenti l'installazione si interrompe. Se `codex login status` indica che non avete effettuato l'accesso, eseguite `codex login` e completate l'accesso.
+
+```sh
 npx --yes opensocrates@1.5.3 install --host codex
 npx --yes opensocrates@1.5.3 status --host codex
 ```

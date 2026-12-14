@@ -85,6 +85,12 @@ Você precisa de [Node.js 20+](https://nodejs.org/en/download) e Codex. O runtim
 nativo vem no pacote. Execute no **Terminal no Mac** ou **PowerShell no Windows**:
 
 ```sh
+codex login status
+```
+
+Primeiro confirme que o Codex está com sessão iniciada; caso contrário, a instalação para. Se `codex login status` informar que você não está conectado, execute `codex login` e conclua o login.
+
+```sh
 npx --yes opensocrates@1.5.3 install --host codex
 npx --yes opensocrates@1.5.3 status --host codex
 ```

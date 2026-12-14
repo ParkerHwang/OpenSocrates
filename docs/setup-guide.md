@@ -79,6 +79,71 @@ If the agent cannot access app interfaces, let it handle CLI installation and
 verification, then follow the screen steps below yourself. Account login and
 organization policies cannot be resolved by the installer.
 
+<a id="codex-first-use"></a>
+
+## Codex first use, from sign-in to removal
+
+This path uses the published **1.5.3** release. It installs a Codex plugin and
+seven hooks. It does not install the experimental
+[essential-core skill](experiments/v2-essential-core/README.md), which is a
+separate plain-text file that you copy into a project yourself.
+
+1. **Sign in to Codex first.** The installer checks this and stops with
+   `Not logged in` if you are signed out.
+
+   ```sh
+   codex login status
+   ```
+
+   If it reports that you are not logged in, run `codex login`, finish signing
+   in, and run `codex login status` again.
+
+2. **Install and check the state.**
+
+   ```sh
+   npx --yes opensocrates@1.5.3 install --host codex
+   npx --yes opensocrates@1.5.3 status --host codex
+   ```
+
+   Look for `OpenSocrates 1.5.3 is installed.` That line alone does not mean the
+   hooks are approved.
+
+3. **Approve the hooks** in interactive Codex, as described in
+   [section 1](#1-codex-review-and-approve-opensocrates-hooks).
+
+4. **Try one task** in a fresh Codex conversation. Copy this request as is:
+
+   > We were about to buy a hosted tool, but now the workflow has to run offline.
+   > We have not checked whether the tool works offline. Should we buy, build our
+   > own, or handle it manually for now? Name the one check that would most
+   > change the answer.
+
+   Things to look for in the answer: whether it keeps the offline requirement
+   separate from preferences, whether it marks "works offline" as unchecked
+   rather than assuming it, and whether it names a check that could change the
+   recommendation. These are things to read for, not a score. An ordinary answer
+   can do them too, and one example does not show general benefit.
+
+5. **Stop using it.** Use the same version you installed.
+
+   ```sh
+   npx --yes opensocrates@1.5.3 remove --host codex
+   ```
+
+   This removes the Codex registration and installer-managed folders. It says
+   that it is not a complete uninstall, lists any OpenSocrates paths that remain,
+   and keeps your Codex hook approvals. To also remove the remaining payload
+   that the installer can prove it owns, close Codex and run:
+
+   ```sh
+   npx --yes opensocrates@1.5.3 remove --host codex --purge
+   ```
+
+   Purge refuses files that are unknown, changed, linked or in use, and tells
+   you what is left. Add `--reset-trust` only if you also want the seven exact
+   OpenSocrates hook approvals removed from your Codex settings. Your
+   conversations, projects and other Codex settings are kept in every case.
+
 ## 1. Codex: review and approve OpenSocrates hooks
 
 Hooks are small programs that run at events such as session start. Codex manages

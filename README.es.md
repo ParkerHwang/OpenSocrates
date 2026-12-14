@@ -84,6 +84,12 @@ Necesitas [Node.js 20 o posterior](https://nodejs.org/en/download) y Codex. El e
 nativo viene incluido en el paquete. Ejecuta en **Terminal en Mac** o **PowerShell en Windows**:
 
 ```sh
+codex login status
+```
+
+Primero compruebe que Codex tiene una sesión iniciada; si no, la instalación se detiene. Si `codex login status` indica que no ha iniciado sesión, ejecute `codex login` y complete el inicio de sesión.
+
+```sh
 npx --yes opensocrates@1.5.3 install --host codex
 npx --yes opensocrates@1.5.3 status --host codex
 ```

@@ -88,6 +88,12 @@ Codex. Le moteur natif est fourni avec le paquet. Exécutez dans le **Terminal s
 Mac** ou dans **PowerShell sous Windows** :
 
 ```sh
+codex login status
+```
+
+Vérifiez d'abord que Codex est connecté ; sinon, l'installation s'arrête. Si `codex login status` indique que vous n'êtes pas connecté, lancez `codex login` et terminez la connexion.
+
+```sh
 npx --yes opensocrates@1.5.3 install --host codex
 npx --yes opensocrates@1.5.3 status --host codex
 ```
