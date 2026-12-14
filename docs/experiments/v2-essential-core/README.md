@@ -6,12 +6,14 @@ unknown. When a choice matters, it should make the trade-off and a condition
 that could change the decision clear. For simple work it should stay out of the
 way.
 
-The candidate's guidance is [`SKILL.md`](../../../plugin-src/experimental-core/skills/opensocrates-core/SKILL.md),
+The candidate's guidance is [`SKILL.md`](opensocrates-core/SKILL.md),
 accompanied by the project MIT license.
 It is plain text, with no scripts, tools, hooks, installer, or telemetry. It can
 be read and used as instructions, or provided to a compatible host using that
 host's skill setup. There is no published 2.0 release; the local ZIP below is
 an experimental way to share this file.
+The skill folder sits here under `docs/experiments/`, outside `plugin-src/`, so
+no host package is built from it and `npx opensocrates@1.5.3` does not install it.
 The skill adapts two ideas described below, but does not invoke the 1.x method
 library or run those full methods. Existing 1.x files are unchanged.
 
@@ -24,7 +26,7 @@ The distinction between binding requirements and preferences is adapted from
 the 1.x [trade-off analysis](../../../content/methods/trade-off-analysis/procedure.en.md).
 The idea of checking whether information could change an action comes from
 [value of information](../../../content/methods/value-of-information/procedure.en.md).
-The short guidance is not either full procedure and does not call them.
+The short guidance is neither full procedure and does not call them.
 
 ## Try the local skill in Codex
 
@@ -52,7 +54,7 @@ an existing ZIP at the same output path:
 
 ```sh
 mkdir -p build/experiments/v2-essential-core
-git archive --format=zip --prefix=opensocrates-core/ --output=build/experiments/v2-essential-core/opensocrates-core-experimental.zip HEAD:plugin-src/experimental-core/skills/opensocrates-core SKILL.md LICENSE
+git archive --format=zip --prefix=opensocrates-core/ --output=build/experiments/v2-essential-core/opensocrates-core-experimental.zip HEAD:docs/experiments/v2-essential-core/opensocrates-core SKILL.md LICENSE
 ```
 
 If the command fails, do not use the output ZIP; it may be incomplete.

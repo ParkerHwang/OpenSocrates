@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Experimental, not part of any release: add the standalone `opensocrates-core`
+  skill candidate under `docs/experiments/v2-essential-core/`, with English and
+  Korean notes. It is not built into any host package and is not installed by
+  `npx opensocrates@1.5.3`; existing 1.5.x installs are unchanged. There is no
+  evidence yet that it improves answers. Add the 2.0 core scope pages
+  (`docs/v2.0/CORE.md`, `CORE.ko.md`), with local Codex CLI as the first host
+  proof and Cursor kept as a later required host.
+- 실험 단계이며 어떤 릴리스에도 포함되지 않습니다. 독립 `opensocrates-core` 스킬
+  후보를 영어·한국어 설명과 함께 `docs/experiments/v2-essential-core/`에
+  추가합니다. 어떤 호스트 패키지에도 빌드되지 않고 `npx opensocrates@1.5.3`으로
+  설치되지 않으며 기존 1.5.x 설치는 바뀌지 않습니다. 답변을 개선한다는 근거는
+  아직 없습니다. 2.0 핵심 범위 문서(`docs/v2.0/CORE.md`, `CORE.ko.md`)를 추가하고,
+  첫 호스트 증명은 로컬 Codex CLI로, Cursor는 이후의 필수 호스트로 둡니다.
+
 ## [1.5.3] - 2026-10-15
 
 - Keep deeply nested malformed JSON fail-open: decoder recursion failures return the same closed repair metadata and do not terminate a decision stream.

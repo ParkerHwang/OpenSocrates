@@ -5,12 +5,14 @@
 어떤 사실이 판단을 바꿀 수 있는지 설명하고, 단순한 일에는 절차를 강요하지
 않습니다.
 
-후보 지침은 [`SKILL.md`](../../../plugin-src/experimental-core/skills/opensocrates-core/SKILL.md)
+후보 지침은 [`SKILL.md`](opensocrates-core/SKILL.md)
 한 파일이며 프로젝트 MIT 라이선스가 함께 제공됩니다. 스크립트, 도구, 훅, 설치 프로그램이나 사용 기록 수집 기능이
 없는 일반 텍스트입니다. 내용을 직접 읽어 지침으로 쓰거나, 스킬을 지원하는
 호스트에 해당 호스트의 방법으로 제공할 수 있습니다. 정식 2.0 릴리스는 아직
 없으며, 아래 로컬 ZIP은 이 파일을 공유하기 위한 실험입니다. 아래 두 아이디어는 가져왔지만 1.x 사고 방법
 라이브러리나 전체 절차를 호출하지 않습니다. 기존 1.x 파일은 바꾸지 않았습니다.
+스킬 폴더는 `plugin-src/` 밖의 이 `docs/experiments/` 아래에 있으므로 어떤 호스트
+패키지에도 들어가지 않고 `npx opensocrates@1.5.3` 설치에도 포함되지 않습니다.
 
 이전 [output-brief 실험](https://github.com/ParkerHwang/OpenSocrates/pull/164)은
 검사기와 벤치마크를 포함해 별도로 보존하며, 이 후보에는 포함하지 않습니다.
@@ -48,7 +50,7 @@ macOS 또는 Linux 셸에서 Git으로 내려받은 저장소 루트에서 다�
 
 ```sh
 mkdir -p build/experiments/v2-essential-core
-git archive --format=zip --prefix=opensocrates-core/ --output=build/experiments/v2-essential-core/opensocrates-core-experimental.zip HEAD:plugin-src/experimental-core/skills/opensocrates-core SKILL.md LICENSE
+git archive --format=zip --prefix=opensocrates-core/ --output=build/experiments/v2-essential-core/opensocrates-core-experimental.zip HEAD:docs/experiments/v2-essential-core/opensocrates-core SKILL.md LICENSE
 ```
 
 명령이 실패했다면 출력 ZIP이 불완전할 수 있으므로 사용하지 않습니다.
