@@ -4,7 +4,7 @@
 // that exact script and execute it, rather than restating it, so the suite
 // cannot drift into passing against a copy while the shipped gate regresses.
 // Every case runs under an explicitly pinned /bin/bash -- Bash 3.2 on the
-// macos-14 runners that actually execute the release job.
+// macos-15 runners that actually execute the release job.
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -381,7 +381,7 @@ test("release gate: the subject is extracted without a pipe", () => {
 });
 
 test("release gate: the script avoids Bash 4+ only constructs", () => {
-  // macos-14 runners provide Bash 3.2. Each of these parses or behaves
+  // macos-15 runners provide Bash 3.2. Each of these parses or behaves
   // differently there, so none may appear in the gate.
   const forbidden = [
     [/\bdeclare\s+-A\b/u, "associative arrays (Bash 4)"],
