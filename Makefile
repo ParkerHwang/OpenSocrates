@@ -96,6 +96,7 @@ docs-check:
 		--path docs/v2.0 \
 		--path docs/work-facts \
 		--path docs/experiments/office-81 \
+		--path docs/experiments/v2-essential-core \
 		--path evals/office-work-v1 \
 		--path docs/settings.md \
 		--path docs/settings.ko.md \

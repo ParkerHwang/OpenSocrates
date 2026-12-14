@@ -87,6 +87,12 @@ Die native Laufzeitumgebung ist im Paket enthalten. Führen Sie im **Terminal au
 Mac** oder in **PowerShell unter Windows** aus:
 
 ```sh
+codex login status
+```
+
+Prüfen Sie zuerst, ob Codex angemeldet ist. Ohne Anmeldung bricht die Installation ab. Meldet `codex login status`, dass Sie nicht angemeldet sind, führen Sie `codex login` aus und schließen Sie die Anmeldung ab.
+
+```sh
 npx --yes opensocrates@1.5.3 install --host codex
 npx --yes opensocrates@1.5.3 status --host codex
 ```

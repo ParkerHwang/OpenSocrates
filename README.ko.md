@@ -85,14 +85,29 @@ npx --yes opensocrates@1.5.3 diagnose --host claude
 네이티브 런타임은 패키지에 포함되어 있습니다.
 **Mac은 터미널**, **Windows는 PowerShell**에서 실행하세요.
 
-```sh
-npx --yes opensocrates@1.5.3 install --host codex
-npx --yes opensocrates@1.5.3 status --host codex
-```
+1. Codex에 로그인되어 있는지 먼저 확인하세요. 로그인되어 있지 않으면 설치가 중단됩니다.
 
-대화형 Codex의 입력창에 `/hooks`를 입력하세요. OpenSocrates 훅 7개의 내용을
-검토하고 신뢰하는 정의를 승인한 뒤, 새 대화를 시작합니다.
-[화면으로 보는 설정 가이드](docs/setup-guide.ko.md)
+   ```sh
+   codex login status
+   ```
+
+   로그인되어 있지 않다고 나오면 `codex login`을 실행해 로그인을 마친 뒤
+   다시 확인하세요.
+
+2. 설치한 뒤 상태를 확인합니다.
+
+   ```sh
+   npx --yes opensocrates@1.5.3 install --host codex
+   npx --yes opensocrates@1.5.3 status --host codex
+   ```
+
+3. 대화형 Codex의 입력창에 `/hooks`를 입력하세요. OpenSocrates 훅 7개의 내용을
+   검토하고 신뢰하는 정의를 승인한 뒤, 새 대화를 시작합니다.
+
+이 명령은 배포된 1.5.3 릴리스를 설치합니다. 실험 중인 essential-core 스킬은
+설치하지 않습니다. 사용을 멈추려면 `npx --yes opensocrates@1.5.3 remove --host codex`를
+실행하세요. 남은 항목이 있으면 함께 알려 줍니다.
+[처음 사용하기, 시험해 볼 요청, 제거 방법](docs/setup-guide.ko.md#codex-first-use)
 
 기존 Codex 설치를 업데이트하려면:
 

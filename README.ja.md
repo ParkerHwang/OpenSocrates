@@ -86,6 +86,12 @@ npx --yes opensocrates@1.5.3 diagnose --host claude
 **Mac のターミナル**または **Windows の PowerShell** で実行してください。
 
 ```sh
+codex login status
+```
+
+最初に Codex にログインしているか確認してください。ログインしていないとインストールは途中で止まります。`codex login status` でログインしていないと表示されたら、`codex login` を実行してログインを完了してください。
+
+```sh
 npx --yes opensocrates@1.5.3 install --host codex
 npx --yes opensocrates@1.5.3 status --host codex
 ```

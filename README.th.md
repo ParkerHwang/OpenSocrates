@@ -83,6 +83,12 @@ npx --yes opensocrates@1.5.3 diagnose --host claude
 รวมอยู่ในแพ็กเกจแล้ว เรียกคำสั่งใน **Terminal บน Mac** หรือ **PowerShell บน Windows**:
 
 ```sh
+codex login status
+```
+
+ตรวจสอบก่อนว่า Codex ลงชื่อเข้าใช้แล้ว หากยังไม่ได้ลงชื่อเข้าใช้ การติดตั้งจะหยุดลง หาก `codex login status` แจ้งว่ายังไม่ได้ลงชื่อเข้าใช้ ให้รัน `codex login` แล้วลงชื่อเข้าใช้ให้เสร็จ
+
+```sh
 npx --yes opensocrates@1.5.3 install --host codex
 npx --yes opensocrates@1.5.3 status --host codex
 ```

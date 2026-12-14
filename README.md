@@ -77,16 +77,31 @@ Review any project trust prompt, then start a fresh local session.
 <summary><strong>Codex</strong> — Apple-silicon Mac or Windows x64</summary>
 
 You need [Node.js 20+](https://nodejs.org/en/download) and Codex. The native runtime
-comes with the package. Run in **Terminal on Mac** or **PowerShell on Windows**:
+comes with the package. Run in **Terminal on Mac** or **PowerShell on Windows**.
 
-```sh
-npx --yes opensocrates@1.5.3 install --host codex
-npx --yes opensocrates@1.5.3 status --host codex
-```
+1. Check that Codex is signed in. The installer stops if it is not.
 
-Open interactive Codex and enter `/hooks` in its input field. Review and approve
-the seven OpenSocrates hook definitions you trust, then start a fresh conversation.
-[Visual setup guide](docs/setup-guide.md#1-codex-review-and-approve-opensocrates-hooks)
+   ```sh
+   codex login status
+   ```
+
+   If it reports that you are not logged in, run `codex login`, finish signing
+   in, and check again.
+
+2. Install, then check the state:
+
+   ```sh
+   npx --yes opensocrates@1.5.3 install --host codex
+   npx --yes opensocrates@1.5.3 status --host codex
+   ```
+
+3. Open interactive Codex and enter `/hooks` in its input field. Review and approve
+   the seven OpenSocrates hook definitions you trust, then start a fresh conversation.
+
+This installs the published 1.5.3 release. It does not install the experimental
+essential-core skill. To stop using OpenSocrates, run
+`npx --yes opensocrates@1.5.3 remove --host codex`; it lists anything left behind.
+[First use, a task to try, and removal](docs/setup-guide.md#codex-first-use)
 
 To update an existing Codex installation:
 

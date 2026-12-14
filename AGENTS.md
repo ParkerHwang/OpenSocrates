@@ -43,6 +43,9 @@ Do not start implementation from an unverified local branch, stale transcript, o
   runtime. Native Claude entry does not invoke that selector or read transcripts.
   Hooks require the host trust flow; account matching is model-selected. New
   Windows host qualification remains a separate stage.
+- Unpackaged experimental guidance, such as the 2.0 core skill candidate, belongs
+  under `docs/experiments/<experiment>/`, never under `plugin-src/`, so no host
+  package or default install includes it.
 - Do not hand-edit generated files in `schemas/v1/`, `content/compiled-*.json`, `build/`, or `dist/`.
 - Run `make generate` after changing canonical generated inputs and commit canonical and generated changes together.
 - Keep English and Korean user-facing content semantically aligned.

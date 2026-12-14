@@ -82,6 +82,12 @@ npx --yes opensocrates@1.5.3 diagnose --host claude
 原生运行时已包含在包中。在 **Mac 的终端**或 **Windows 的 PowerShell** 中运行：
 
 ```sh
+codex login status
+```
+
+请先确认 Codex 已登录，否则安装会中途停止。如果 `codex login status` 显示未登录，请运行 `codex login` 并完成登录。
+
+```sh
 npx --yes opensocrates@1.5.3 install --host codex
 npx --yes opensocrates@1.5.3 status --host codex
 ```
