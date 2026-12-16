@@ -7,7 +7,7 @@ uv run --locked opensocrates council < docs/experiments/council/example.json
 ```
 
 Codex, Claude, Gemini에서 서로의 답을 보지 않고 얻은 답변을 정해진 형식으로 입력.
-이 명령은 모델을 실행하거나 제공사에 데이터를 보내지 않음. 표준 입력에서 JSON
+이 오프라인 명령은 모델을 실행하거나 제공사에 데이터를 보내지 않음. 표준 입력에서 JSON
 객체 하나를 받아 결과 하나를 출력하며 대화 기록은 저장하지 않음. 터미널에
 출력해도 되는 데이터만 입력.
 

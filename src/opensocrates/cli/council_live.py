@@ -62,7 +62,7 @@ def _request(provider: str, model: str, api_key: str, packet: str) -> urllib.req
         body: dict[str, object] = {
             "model": model,
             "instructions": PROMPT,
-            "input": packet,
+            "input": f"Read the question and source packet below and return JSON.\n{packet}",
             "store": False,
             "max_output_tokens": MAX_OUTPUT_TOKENS,
             "text": {"format": {"type": "json_object"}},

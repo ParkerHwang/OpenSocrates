@@ -7,7 +7,7 @@ uv run --locked opensocrates council < docs/experiments/council/example.json
 ```
 
 Supply structured answers collected independently from Codex, Claude, or Gemini.
-This command does not run any model or send anything to a provider. It reads one
+This offline command does not run any model or send anything to a provider. It reads one
 JSON object from stdin, prints one JSON report, and does not save a transcript.
 Use only data you intend to send to your terminal output.
 

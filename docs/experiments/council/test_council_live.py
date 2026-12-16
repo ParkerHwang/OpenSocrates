@@ -82,7 +82,8 @@ class LiveCouncilTest(unittest.TestCase):
             self.assertEqual(sum("synthetic-" in x for x in headers.values()), 1)
             if host == "api.openai.com":
                 self.assertFalse(body["store"])
-                messages.append(body["input"])
+                self.assertIn("JSON", body["input"].split("\n", 1)[0])
+                messages.append(body["input"].split("\n", 1)[1])
             elif host == "api.anthropic.com":
                 messages.append(body["messages"][0]["content"])
             else:

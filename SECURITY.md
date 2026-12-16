@@ -64,13 +64,25 @@ A native read receipt is limited to the supported callback and exact artifact;
 it cannot prove model understanding, method application, or improved answers.
 Legacy SDK credential-copy and POSIX context access are unavailable on Windows.
 
-OpenSocrates has no backend, telemetry, separate account, or API-key requirement.
+OpenSocrates has no backend, telemetry, or separate account. Its standard host
+paths and offline Council mode require no API keys.
 Ordinary model requests and host conversation storage remain subject to the
 chosen host's authentication, privacy settings, permissions, and service terms.
 The product's no-retention contract does not replace the host's retention policy.
 Host-managed policy
 and hook approvals remain part of the host trust boundary. Installation and
 synthetic fixtures do not establish live hook delivery.
+
+Council's separately enabled `--live` preview uses only explicitly selected
+OpenAI, Anthropic and Google login-independent API credentials from dedicated
+environment variables. It sends the question, claims and supplied excerpts
+directly to the corresponding HTTPS generation endpoints. It rejects
+redirects, ignores environment proxies, and does not pass credentials between
+providers. It does not run a shell or provider tools, read workspace files,
+retrieve cited URLs, or log prompts and answers. Answers are unverified data
+printed to stdout. Provider retention policies and charges apply; include only
+material you intend each selected provider to receive. Native subscription CLI
+fan-out is not implemented.
 
 Release and package SHA-256 inventories detect corruption and enforce complete
 closed payloads. `diagnose` checks the installed package against its manifest.

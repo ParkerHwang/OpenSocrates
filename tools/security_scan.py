@@ -210,14 +210,21 @@ def _import_findings(tree: ast.AST) -> tuple[int, int, int]:
                 root = _root_name(alias.name)
                 if root not in _STDLIB and not alias.name.startswith("opensocrates"):
                     external += 1
-                if root in _NETWORK_MODULES:
+                if root in _NETWORK_MODULES or alias.name in {"urllib.request", "urllib.error"}:
                     network += 1
         elif isinstance(node, ast.ImportFrom) and node.level == 0:
             module = node.module or ""
             root = _root_name(module)
             if root not in _STDLIB and not module.startswith("opensocrates"):
                 external += 1
-            if root in _NETWORK_MODULES or module in {"urllib.request", "urllib.error"}:
+            if (
+                root in _NETWORK_MODULES
+                or module in {"urllib.request", "urllib.error"}
+                or (
+                    module == "urllib"
+                    and any(alias.name in {"request", "error"} for alias in node.names)
+                )
+            ):
                 network += 1
         if module and module in {"importlib", "importlib.util"}:
             dynamic_import += 1
@@ -233,6 +240,15 @@ def _call_findings(tree: ast.AST) -> dict[str, int]:  # noqa: C901  # Branch-exp
         "unsafe_deserialization": 0,
     }
     function_stack: list[str] = []
+    openers = {
+        target.id
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Assign)
+        and isinstance(node.value, ast.Call)
+        and _attribute_chain(node.value.func) == ("urllib", "request", "build_opener")
+        for target in node.targets
+        if isinstance(target, ast.Name)
+    }
 
     class Visitor(ast.NodeVisitor):
         def _visit_function(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> None:
@@ -247,6 +263,14 @@ def _call_findings(tree: ast.AST) -> dict[str, int]:  # noqa: C901  # Branch-exp
             self._visit_function(node)
 
         def visit_Call(self, node: ast.Call) -> None:  # noqa: C901  # Branch-explicit contract; reviewed for v1.0.
+            chain = _attribute_chain(node.func)
+            if (
+                chain
+                and len(chain) >= 3
+                and chain[:2] == ("urllib", "request")
+                and chain[-1] in {"urlopen", "urlretrieve"}
+            ):
+                findings["network_calls"] += 1
             named = _call_name(node)
             if named is None:
                 self.generic_visit(node)
@@ -285,9 +309,13 @@ def _call_findings(tree: ast.AST) -> dict[str, int]:  # noqa: C901  # Branch-exp
                 findings["shell_execution"] += 1
             if owner == "subprocess":
                 findings["shell_execution"] += 1
-            if name in {"connect", "create_connection", "urlopen"} or (
-                owner in {"requests", "httpx", "socket", "urllib", "urllib_request"}
-                and name in {"get", "post", "put", "request", "open"}
+            if (
+                (owner in openers and name == "open")
+                or name in {"connect", "create_connection", "urlopen"}
+                or (
+                    owner in {"requests", "httpx", "socket", "urllib", "urllib_request"}
+                    and name in {"get", "post", "put", "request", "open"}
+                )
             ):
                 findings["network_calls"] += 1
             payload: ast.AST | None = None
@@ -542,6 +570,57 @@ def _parse_selector_modules(root: Path) -> tuple[dict[str, ast.Module], set[str]
     return modules, errors
 
 
+def _ast_shape(node: ast.AST | None) -> str:
+    return ast.dump(node, include_attributes=False) if node is not None else ""
+
+
+def _expression_shape(expression: str) -> str:
+    return _ast_shape(ast.parse(expression, mode="eval").body)
+
+
+def _council_network_allowed(tree: ast.AST, imports: int, calls: int) -> bool:
+    # Only the single reviewed opener and the three literal endpoint forms are permitted.
+    if (imports, calls) != (2, 1):
+        return False
+    request = _top_level_function(tree, "_request")
+    post = _top_level_function(tree, "_post")
+    if request is None or post is None:
+        return False
+    urls = [
+        _ast_shape(node.value)
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == "url" for target in node.targets)
+    ]
+    expected_urls = (
+        '"https://api.openai.com/v1/responses"',
+        '"https://api.anthropic.com/v1/messages"',
+        'f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"',
+    )
+    if sorted(urls) != sorted(map(_expression_shape, expected_urls)):
+        return False
+    expected_opener = "urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())"
+    opener = _assigned_value(post, "opener")
+    transport_calls = {_ast_shape(call) for call in _function_calls(post)}
+    request_calls = {_ast_shape(call) for call in _function_calls(request)}
+    request_shape = "urllib.request.Request(url, json.dumps(body).encode(), headers, method='POST')"
+    no_redirect = [
+        method
+        for node in getattr(tree, "body", ())
+        if isinstance(node, ast.ClassDef) and node.name == "_NoRedirect"
+        for method in node.body
+        if isinstance(method, ast.FunctionDef) and method.name == "redirect_request"
+    ]
+    return (
+        _ast_shape(opener) == _expression_shape(expected_opener)
+        and _expression_shape("opener.open(request, timeout=SOCKET_TIMEOUT)") in transport_calls
+        and _expression_shape(request_shape) in request_calls
+        and len(no_redirect) == 1
+        and list(map(_ast_shape, no_redirect[0].body))
+        == list(map(_ast_shape, ast.parse("return None").body))
+    )
+
+
 def _scan_production(root: Path) -> dict[str, Any]:  # noqa: C901  # Branch-explicit contract; reviewed for v1.0.
     source = root / "src" / "opensocrates"
     if not source.is_dir():
@@ -554,6 +633,8 @@ def _scan_production(root: Path) -> dict[str, Any]:  # noqa: C901  # Branch-expl
             "dynamic_execution": 0,
             "shell_execution": 0,
             "network_calls": 0,
+            "allowed_council_network_imports": 0,
+            "allowed_council_network_calls": 0,
             "sensitive_writes": 0,
             "unsafe_deserialization": 0,
             "error_codes": ["production_source_missing"],
@@ -566,6 +647,8 @@ def _scan_production(root: Path) -> dict[str, Any]:  # noqa: C901  # Branch-expl
         "dynamic_execution": 0,
         "shell_execution": 0,
         "network_calls": 0,
+        "allowed_council_network_imports": 0,
+        "allowed_council_network_calls": 0,
         "sensitive_writes": 0,
         "unsafe_deserialization": 0,
     }
@@ -579,12 +662,24 @@ def _scan_production(root: Path) -> dict[str, Any]:  # noqa: C901  # Branch-expl
             continue
         external, network, dynamic_import = _import_findings(tree)
         totals["external_imports"] += external
-        totals["network_imports"] += network
         totals["dynamic_imports"] += dynamic_import
         findings = _call_findings(tree)
+        if path.relative_to(
+            source
+        ).as_posix() == "cli/council_live.py" and _council_network_allowed(
+            tree, network, findings["network_calls"]
+        ):
+            totals["allowed_council_network_imports"] += network
+            totals["allowed_council_network_calls"] += findings.pop("network_calls")
+        else:
+            totals["network_imports"] += network
         for key, value in findings.items():
             totals[key] += value
-    violations = sum(value for key, value in totals.items() if key not in {"production_files"})
+    violations = sum(
+        value
+        for key, value in totals.items()
+        if key != "production_files" and not key.startswith("allowed_council_")
+    )
     if errors:
         status = "unavailable"
     else:
