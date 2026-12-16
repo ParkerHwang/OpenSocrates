@@ -33,6 +33,18 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="opensocrates")
     sub = parser.add_subparsers(dest="command", required=True)
 
+    council = sub.add_parser("council", help="compare independent answers (experimental)")
+    council.add_argument(
+        "--live", action="store_true", help="send to selected provider APIs; may incur API charges"
+    )
+    council.add_argument(
+        "--model",
+        action="append",
+        default=[],
+        metavar="PROVIDER=MODEL",
+        help="repeat for at least two providers (openai, claude, gemini); requires --live",
+    )
+
     decision = sub.add_parser("decision", help="retrieve canonical methods at an in-turn decision")
     decision.add_argument("--stream", action="store_true", help="volatile NDJSON session")
     sub.add_parser("claude-hook", help="bounded stateless Claude native entry")
@@ -111,6 +123,19 @@ def _parser() -> argparse.ArgumentParser:
     version = sub.add_parser("version", help="show release and contract identities")
     version.add_argument("--json", action="store_true", dest="as_json")
     return parser
+
+
+def _run_council(args: argparse.Namespace, stdin: TextIO, stdout: TextIO) -> int:
+    if args.live:
+        from .council_live import run_live
+
+        return run_live(stdin, stdout, args.model)
+    if args.model:
+        stdout.write('{"status":"rejected","error_code":"council_models_require_live"}\n')
+        return 2
+    from .council import run_council
+
+    return run_council(stdin, stdout)
 
 
 def _normalize_control(argv: list[str]) -> list[str]:
@@ -284,6 +309,9 @@ def main(  # noqa: C901  # Branch-explicit contract; reviewed for v1.0.
         else:
             output_stream.write(PRODUCT_VERSION + "\n")
         return 0
+
+    if args.command == "council":
+        return _run_council(args, stdin or sys.stdin, output_stream)
 
     if args.command == "decision":
         from .decision import run_decision
