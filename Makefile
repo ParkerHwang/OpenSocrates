@@ -2,25 +2,25 @@ PYTHON ?= $(shell if command -v uv >/dev/null 2>&1; then uv python find 3.12; el
 PYTHONPATH := src
 ROOT := $(CURDIR)
 
-.PHONY: bootstrap format format-check lint typecheck generate generated-check content-check adjudication-check docs-check governance-check package-check security-scan smoke installer-check codex-hook-timing package release-check version evaluation-lab-check
+.PHONY: bootstrap format format-check lint typecheck generate generated-check content-check adjudication-check docs-check governance-check package-check security-scan smoke installer-check codex-hook-timing package release-check version evaluation-lab-check council-check
 
 bootstrap:
 	@PYTHONPATH="$(PYTHONPATH)" "$(PYTHON)" -c 'import pathlib,sys,tomllib; assert sys.version_info[:2] == (3, 12), sys.version; root=pathlib.Path("."); project=tomllib.loads((root/"pyproject.toml").read_text()); lock=tomllib.loads((root/"uv.lock").read_text()); expected=("openai-codex==0.144.4", "openai-codex-cli-bin==0.144.4", "pydantic>=2.12,<3"); assert tuple(project["project"].get("dependencies", [])) == expected; packages={item.get("name"): item for item in lock.get("package", []) if isinstance(item, dict) and isinstance(item.get("name"), str)}; assert packages.get("openai-codex", {}).get("version") == "0.144.4"; assert packages.get("openai-codex-cli-bin", {}).get("version") == "0.144.4"; pydantic=packages.get("pydantic", {}).get("version", ""); assert pydantic.startswith("2.") and tuple(map(int, pydantic.split(".")[:2])) >= (2, 12); assert packages.get("pydantic-core", {}).get("version"); opensocrates=packages.get("opensocrates", {}); direct={item.get("name") for item in opensocrates.get("dependencies", []) if isinstance(item, dict)}; assert {"openai-codex", "openai-codex-cli-bin", "pydantic"} <= direct; print("Python 3.12 and locked Codex SDK/runtime metadata ready")'
 	@if command -v uv >/dev/null 2>&1; then uv lock --check && uv sync --locked --no-install-project; else "$(PYTHON)" -m mypy --version && "$(PYTHON)" -m ruff --version; fi
 
 format:
-	@if command -v uv >/dev/null 2>&1; then uv run --locked --no-sync ruff format src tools docs/experiments/office-81; else "$(PYTHON)" -m ruff format src tools docs/experiments/office-81; fi
+	@if command -v uv >/dev/null 2>&1; then uv run --locked --no-sync ruff format src tools docs/experiments/office-81 docs/experiments/council; else "$(PYTHON)" -m ruff format src tools docs/experiments/office-81 docs/experiments/council; fi
 
 format-check:
-	@if command -v uv >/dev/null 2>&1; then uv run --locked --no-sync ruff format --check src tools docs/experiments/office-81; else "$(PYTHON)" -m ruff format --check src tools docs/experiments/office-81; fi
+	@if command -v uv >/dev/null 2>&1; then uv run --locked --no-sync ruff format --check src tools docs/experiments/office-81 docs/experiments/council; else "$(PYTHON)" -m ruff format --check src tools docs/experiments/office-81 docs/experiments/council; fi
 
 lint: typecheck
 	@PYTHONPATH=$(PYTHONPATH) $(PYTHON) tools/check_import_boundaries.py
 	@PYTHONPATH=$(PYTHONPATH) $(PYTHON) tools/check_generated_contract.py
-	@if command -v uv >/dev/null 2>&1; then uv run --locked --no-sync ruff check src tools docs/experiments/office-81; else "$(PYTHON)" -m ruff check src tools docs/experiments/office-81; fi
+	@if command -v uv >/dev/null 2>&1; then uv run --locked --no-sync ruff check src tools docs/experiments/office-81 docs/experiments/council; else "$(PYTHON)" -m ruff check src tools docs/experiments/office-81 docs/experiments/council; fi
 
 typecheck:
-	@PYTHONPATH=$(PYTHONPATH) $(PYTHON) -m compileall -q src tools docs/experiments/office-81
+	@PYTHONPATH=$(PYTHONPATH) $(PYTHON) -m compileall -q src tools docs/experiments/office-81 docs/experiments/council
 	@if command -v uv >/dev/null 2>&1; then MYPYPATH=$(PYTHONPATH) uv run --locked --no-sync mypy src; else MYPYPATH=$(PYTHONPATH) "$(PYTHON)" -m mypy src; fi
 
 generate:
@@ -96,6 +96,7 @@ docs-check:
 		--path docs/v2.0 \
 		--path docs/work-facts \
 		--path docs/experiments/office-81 \
+		--path docs/experiments/council \
 		--path docs/experiments/v2-essential-core \
 		--path evals/office-work-v1 \
 		--path docs/settings.md \
@@ -170,7 +171,7 @@ evaluation-lab-check:
 	@PYTHONPATH="$(PYTHONPATH)" "$(PYTHON)" tools/check_evaluation_lab_http.py
 	@PYTHONPATH="$(PYTHONPATH)" "$(PYTHON)" tools/check_evaluation_lab_package.py
 
-smoke: evaluation-lab-check
+smoke: evaluation-lab-check council-check
 	@PYTHONPATH="$(PYTHONPATH):tools" "$(PYTHON)" tools/check_v151_locales.py
 	@PYTHONPATH="$(PYTHONPATH):tools" "$(PYTHON)" tools/check_claude_host.py
 	@PYTHONPATH="$(PYTHONPATH):tools" "$(PYTHON)" tools/check_content_hosts.py
@@ -203,3 +204,7 @@ release-check: adjudication-check
 
 version:
 	@PYTHONPATH=$(PYTHONPATH) $(PYTHON) -m opensocrates version --json
+
+# Offline Council contract and CLI tests; never contact a model.
+council-check:
+	@PYTHONPATH="$(PYTHONPATH)" "$(PYTHON)" -m unittest discover -s docs/experiments/council -p 'test_*.py'

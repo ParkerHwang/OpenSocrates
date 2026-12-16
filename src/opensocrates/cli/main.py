@@ -33,6 +33,8 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="opensocrates")
     sub = parser.add_subparsers(dest="command", required=True)
 
+    sub.add_parser("council", help="compare supplied council answers offline (experimental)")
+
     decision = sub.add_parser("decision", help="retrieve canonical methods at an in-turn decision")
     decision.add_argument("--stream", action="store_true", help="volatile NDJSON session")
     sub.add_parser("claude-hook", help="bounded stateless Claude native entry")
@@ -284,6 +286,11 @@ def main(  # noqa: C901  # Branch-explicit contract; reviewed for v1.0.
         else:
             output_stream.write(PRODUCT_VERSION + "\n")
         return 0
+
+    if args.command == "council":
+        from .council import run_council
+
+        return run_council(stdin or sys.stdin, output_stream)
 
     if args.command == "decision":
         from .decision import run_decision
