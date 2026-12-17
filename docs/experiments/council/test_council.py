@@ -37,6 +37,19 @@ class CouncilTest(unittest.TestCase):
         self.assertEqual(claim["configured_providers"], 3)
         self.assertTrue(claim["quorum_met"])
 
+    def test_public_demo_distinguishes_agreement_dissent_and_missing(self):
+        data = json.loads(Path(__file__).with_name("two-seat-demo.json").read_text())
+        rc, result = self.run_input(data)
+        self.assertEqual(rc, 0)
+        claims = {claim["claim_id"]: claim for claim in result["claims"]}
+        self.assertEqual(
+            claims["public"]["status"], "agreement_all_votes_matched_quotes_support_unverified"
+        )
+        self.assertEqual(claims["public"]["matched_source_ids"], ["access"])
+        self.assertEqual(claims["ready"]["status"], "split")
+        self.assertEqual(claims["weekend"]["status"], "insufficient_quorum")
+        self.assertEqual(result["provider_status"]["gemini"], "not_selected")
+
     def test_unmatched_quotes_are_not_evidence(self):
         self.data["sources"] = []
         _, result = self.run_input(self.data)

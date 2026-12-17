@@ -1,5 +1,7 @@
 # Council: offline developer preview
 
+[See the no-login two-ballot demo](DEMO.md). It uses fictional ballots, not live AI.
+
 From a checkout containing this preview, run:
 
 ```sh
